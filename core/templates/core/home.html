@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{titulo}}</title>
+
+    <!-- Link para Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ 
+    <!-- Link para o arquivo CSS -->
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class ="nav-logo">Diego Felix</h1>
+                <ul class="nav-menu">
+
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Inicio</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a href="#projetos" class="nav-link">Projetos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#contato" class="nav-link">Contato</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção Home -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>{{titulo}}</h2>
+                <p>{{descricao}}</p>
+                <a href="#projetos" class="btn btn-primary">Ver Meus Projetos</a>
+            </div>
+        </section>
+
+        <!-- Seção Projetos -->
+        <section id="projetos" class="projects">
+            <div class="container">
+                <h2>Meus Projetos</h2>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <h3>Projeto 1</h3>
+                        <p>Descrição breve do Projeto 1</p>
+                        <a href="#" class="btn btn-secondary">Ver Detalhes</a>
+                    </div>
+                
+                    <div clas="project-card">
+                        <h3>Projeto 2</h3>
+                        <p> Descrição breve do Projeto 2 </p>
+                        <a href="#" class="btn btn-secondary">Ver Detalhes</a>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Projeto 3</h3>
+                        <p>Descrição breve do Projeto 3</p>
+                        <a href="#" class="btn btn-secondary">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Contato -->
+        <section id="contato" class="contact">
+            <div class="container">
+                <h2>Entre em Contato<h2>
+                <form class="contact-form">
+
+                    <div class="form-group">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; {{ano_atual|default:"2026"}} Diego Felix. Todos os direitos reservados.</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-github"></i></a> <!-- Ícone do GitHub -->
+                <a href="#"><i class="fab fa-linkedin"></i></a> <!-- Ícone do LinkedIn -->
+            </div>
+        </div>
+    </footer>
+
+<!-- Script para interatividade -->
+<script>
+    // --- Menu Mobile ---
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navMenu = document.querySelector('.nav-menu'); // Seleciona o menu <ul>
+
+    mobileMenu.addEventListener('click', function() {
+        mobileMenu.classList.toggle('is-active'); // Adiciona/remover animação ao botão
+        navMenu.classList.toggle('active');       // Adiciona/remover classe 'active' no menu
+    });
+
+    // Fecha o menu ao clicar em um link (útil para UX móvel)
+    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-active');
+        navMenu.classList.remove('active');
+    }));
+
+    // --- Validação Básica do Formulário ---
+    const contactForm = document.querySelector('.contact-form');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio padrão do formulário
+
+            // Aqui você pode adicionar lógica de validação real
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            if (!nome || !email || !mensagem) {
+                alert("Por favor, preencha todos os campos.");
+                return; // Sai da função se algum campo estiver vazio
+            }
+
+            // Validação de email simples (opcional)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Por favor, insira um endereço de email válido.");
+                return;
+            }
+
+            // Simulação de envio bem-sucedido
+            alert(`Obrigado, ${nome}! Sua mensagem foi recebida.`);
+            contactForm.reset(); // Limpa o formulário
+        });
+    }
+
+    // --- Animações ao Rolar (ScrollReveal - Exemplo Simples) ---
+    // Você pode incluir a biblioteca ScrollReveal ou usar Intersection Observer API
+    // Por simplicidade, faremos uma animação básica com CSS e JS
+
+    // Função para adicionar classe de animação ao rolar
+    function handleScrollAnimation() {
+        const elementsToAnimate = document.querySelectorAll('.project-card, .hero, .projects h2, .contact h2'); // Selecione os elementos desejados
+
+        elementsToAnimate.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+
+            // Se o elemento está dentro da viewport (+ um offset pequeno)
+            if (elementTop < windowHeight - 50) {
+                element.classList.add('animate-on-scroll');
+            }
+        });
+    }
+
+    // Adicione um listener para o evento de scroll
+    window.addEventListener('scroll', handleScrollAnimation);
+
+    // Chama a função uma vez ao carregar a página para elementos já visíveis
+    document.addEventListener('DOMContentLoaded', handleScrollAnimation);
+
+</script>
+
+
+</body>
+</html>
